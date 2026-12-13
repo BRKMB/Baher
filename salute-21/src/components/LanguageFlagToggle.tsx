@@ -24,10 +24,10 @@ function FlagEN({ className = 'h-5 w-8' }: { className?: string }) {
 
 export function LanguageFlagToggle({
   solid,
-  bare = false,
+  showLabel = false,
 }: {
   solid: boolean
-  bare?: boolean
+  showLabel?: boolean
 }) {
   const { lang, setLang, t } = useI18n()
   const next = lang === 'en' ? 'pl' : 'en'
@@ -37,13 +37,9 @@ export function LanguageFlagToggle({
     <button
       type="button"
       onClick={() => setLang(next)}
-      className={
-        bare
-          ? 'inline-flex items-center justify-center transition hover:opacity-80'
-          : `inline-flex items-center justify-center transition hover:opacity-80 ${
-              solid ? 'text-ink' : 'text-white'
-            }`
-      }
+      className={`inline-flex items-center ${showLabel ? 'sm:justify-center' : 'justify-center'} transition hover:opacity-80 ${
+        solid ? 'text-ink' : 'text-white'
+      }`}
       aria-label={`${t('langLabel')}: ${label}`}
       title={label}
     >
@@ -52,6 +48,7 @@ export function LanguageFlagToggle({
       ) : (
         <FlagEN className="h-[18px] w-7" />
       )}
+      {showLabel && <span className="sm:hidden">{label}</span>}
     </button>
   )
 }

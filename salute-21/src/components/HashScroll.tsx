@@ -6,21 +6,8 @@ const HEADER_FALLBACK_PX = 72
 const CORRECT_FOR_MS = 900
 
 function fixedChromePx() {
-  const header = document.querySelector('header')
-  const headerH = header instanceof HTMLElement ? header.offsetHeight : HEADER_FALLBACK_PX
-
-  // --site-banner-offset lives on .salute-halloween (inherits to header), not on <html>
-  const scope =
-    (header instanceof HTMLElement ? header : null) ||
-    document.querySelector('.salute-halloween') ||
-    document.documentElement
-  const bannerRaw = getComputedStyle(scope).getPropertyValue('--site-banner-offset').trim()
-  let banner = 0
-  if (bannerRaw.endsWith('rem')) banner = Number.parseFloat(bannerRaw) * 16
-  else if (bannerRaw.endsWith('px')) banner = Number.parseFloat(bannerRaw)
-  else if (bannerRaw) banner = Number.parseFloat(bannerRaw)
-
-  return headerH + (Number.isFinite(banner) ? banner : 0)
+  // The fixed header's bottom includes any seasonal banner above it.
+  return document.querySelector('header')?.getBoundingClientRect().bottom ?? HEADER_FALLBACK_PX
 }
 
 function scrollToHash(hash: string, behavior: ScrollBehavior) {

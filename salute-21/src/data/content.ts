@@ -11,11 +11,28 @@ export const brand = {
     directionsUrl: 'https://maps.app.goo.gl/e7kjDSwNoU1ZXhUC8',
   },
   /** Delivery partners — Order Online opens these */
-  orderOnline: {
-    uberEats:
-      'https://www.ubereats.com/pl-en/store/salute-21/c4UQa1U5Q5iQiD5Z4KhuYQ?diningMode=DELIVERY&pl=JTdCJTIyYWRkcmVzcyUyMiUzQSUyMlNBTFVURSUyMDIxJTIyJTJDJTIycmVmZXJlbmNlJTIyJTNBJTIyQ2hJSmQ2Y3ZBbmZMSGtjUmZwemlJaFd6dUZBJTIyJTJDJTIycmVmZXJlbmNlVHlwZSUyMiUzQSUyMmdvb2dsZV9wbGFjZXMlMjIlMkMlMjJsYXRpdHVkZSUyMiUzQTUyLjIyOTAyNjclMkMlMjJsb25naXR1ZGUlMjIlM0EyMC45NjgwMTQ2OTk5OTk5OTglN0Q%3D&sc=SEARCH_SUGGESTION',
-    glovo: 'https://glovoapp.com/pl/pl/warszawa/stores/salute-21-waw',
-  },
+  orderOnline: [
+    {
+      name: 'Uber Eats',
+      logo: '/images/delivery/uber-eats.png',
+      href: 'https://www.ubereats.com/pl-en/store/salute-21/c4UQa1U5Q5iQiD5Z4KhuYQ?diningMode=DELIVERY&pl=JTdCJTIyYWRkcmVzcyUyMiUzQSUyMlNBTFVURSUyMDIxJTIyJTJDJTIycmVmZXJlbmNlJTIyJTNBJTIyQ2hJSmQ2Y3ZBbmZMSGtjUmZwemlJaFd6dUZBJTIyJTJDJTIycmVmZXJlbmNlVHlwZSUyMiUzQSUyMmdvb2dsZV9wbGFjZXMlMjIlMkMlMjJsYXRpdHVkZSUyMiUzQTUyLjIyOTAyNjclMkMlMjJsb25naXR1ZGUlMjIlM0EyMC45NjgwMTQ2OTk5OTk5OTglN0Q%3D&sc=SEARCH_SUGGESTION',
+    },
+    {
+      name: 'Glovo',
+      logo: '/images/delivery/glovo.jpg',
+      href: 'https://glovoapp.com/pl/pl/warszawa/stores/salute-21-waw',
+    },
+    {
+      name: 'Pyszne.pl',
+      logo: '/images/delivery/pyszne.png',
+      href: 'https://www.pyszne.pl/menu/salute-21?serviceType=delivery&utm_source=google&utm_medium=organic&utm_campaign=foodorder',
+    },
+    {
+      name: 'Bolt Food',
+      logo: '/images/delivery/bolt-food.png',
+      href: 'https://food.bolt.eu/en/307-warsaw/p/2512496-salute-21/?utm_source=share_provider&utm_medium=product&utm_content=menu_header',
+    },
+  ],
 }
 
 /** Capacity per time slot — used by the booking engine */

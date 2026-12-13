@@ -15,6 +15,7 @@ import {
   Trash2,
   Users,
 } from 'lucide-react'
+import { ChristmasSeason } from '../components/ChristmasSeason'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { AdminQrChecker } from '../components/AdminQrChecker'
@@ -141,7 +142,7 @@ export function AdminBookingsPage() {
   }
 
   return (
-    <div className="min-h-screen">
+    <ChristmasSeason>
       <Seo page="admin" />
       <Header variant="page" />
       <main className="admin-page px-4 pb-20 pt-24 sm:px-5 md:px-8 md:pb-28 md:pt-32">
@@ -329,7 +330,7 @@ export function AdminBookingsPage() {
         </div>
       </main>
       <Footer />
-    </div>
+    </ChristmasSeason>
   )
 }
 
