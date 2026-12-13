@@ -27,9 +27,20 @@ export function Header({ variant = 'landing' }: { variant?: 'landing' | 'page' }
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const close = () => setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    desktop.addEventListener('change', close)
+    document.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previous
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('keydown', onKey)
     }
   }, [open])
 
@@ -67,7 +78,7 @@ export function Header({ variant = 'landing' }: { variant?: 'landing' | 'page' }
 
   return (
     <header
-      className={`fixed inset-x-0 top-[var(--site-banner-offset,0px)] z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-[var(--site-banner-offset,0px)] ${open ? 'z-80' : 'z-50'} transition-colors duration-500 ${
         solid
           ? 'bg-ink/95 shadow-[0_1px_0_rgba(212,181,106,0.18)] backdrop-blur-md'
           : 'bg-transparent'
@@ -77,6 +88,7 @@ export function Header({ variant = 'landing' }: { variant?: 'landing' | 'page' }
         {/* On landing, hide nav logo over the hero (brand already lives there); show after scroll */}
         <Link
           to="/"
+          onClick={() => setOpen(false)}
           className={`group min-w-0 shrink overflow-visible transition-opacity duration-500 ${
             variant === 'landing' && !solid
               ? 'pointer-events-none opacity-0'
@@ -129,7 +141,8 @@ export function Header({ variant = 'landing' }: { variant?: 'landing' | 'page' }
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center text-white lg:hidden"
-            aria-label={open ? 'Close' : 'Menu'}
+            aria-expanded={open}
+            aria-label={open ? t('reserveClose') : t('navMenu')}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -138,7 +151,7 @@ export function Header({ variant = 'landing' }: { variant?: 'landing' | 'page' }
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-ink px-5 py-6 lg:hidden">
+        <div className="max-h-[calc(100dvh-var(--site-banner-offset,0px)-7rem)] overflow-y-auto border-t border-white/10 bg-ink px-5 py-6 lg:hidden">
           <nav className="flex flex-col gap-4">
             {links.map((link) => (
               <Link
