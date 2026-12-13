@@ -2,6 +2,7 @@
  * Salute 21 Worker — booking API + SPA assets.
  *
  * /api/bookings/* is handled here (KV-backed).
+ * /api/presence tracks live website visitors in a Durable Object.
  * Everything else goes to the Assets binding (SPA).
  * HTML shells get path-specific SEO meta injected for crawlers.
  */
@@ -193,6 +194,11 @@ const WEEKDAY_SLOTS = {
 }
 
 const LIST_KEY = 'bookings:list'
+/** Visitors counted as live if they checked in within this window */
+const LIVE_WINDOW_MS = 45_000
+const VISITOR_ID_RE = /^[a-zA-Z0-9-]{16,64}$/
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|facebookexternalhit|preview|wget|curl|python-requests|httpclient|scrapy|headless/i
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -274,6 +280,96 @@ function isAdmin(request, env) {
   const query = new URL(request.url).searchParams.get('key') || ''
   const provided = header || query
   return Boolean(provided) && provided === adminKey(env)
+}
+
+function presencePath(raw) {
+  const path = String(raw || '/').split('?')[0] || '/'
+  if (path.startsWith('/admin') || path.startsWith('/api')) return ''
+  if (path.startsWith('/reserve/success')) return '/reserve/success'
+  if (path === '/' || path === '/menu' || path === '/reserve') return path
+  return '/'
+}
+
+function isLikelyBot(request) {
+  const ua = request.headers.get('user-agent') || ''
+  return !ua || BOT_UA_RE.test(ua)
+}
+
+/**
+ * Shared live-visitor presence store.
+ * One Durable Object instance holds every active browser session.
+ */
+export class LivePresence {
+  constructor(state, env) {
+    this.state = state
+    this.env = env
+    /** @type {Map<string, { at: number, path: string }>} */
+    this.visitors = new Map()
+    this.ready = this.state.blockConcurrencyWhile(async () => {
+      const stored = await this.state.storage.get('visitors')
+      if (stored && typeof stored === 'object') {
+        this.visitors = new Map(Object.entries(stored))
+      }
+    })
+  }
+
+  prune(now) {
+    for (const [id, info] of this.visitors) {
+      if (!info || now - Number(info.at || 0) > LIVE_WINDOW_MS) this.visitors.delete(id)
+    }
+  }
+
+  snapshot(now) {
+    this.prune(now)
+    /** @type {Record<string, number>} */
+    const pages = {}
+    for (const info of this.visitors.values()) {
+      const path = presencePath(info?.path) || '/'
+      pages[path] = (pages[path] || 0) + 1
+    }
+    return {
+      live: this.visitors.size,
+      windowMs: LIVE_WINDOW_MS,
+      pages: Object.entries(pages)
+        .map(([path, count]) => ({ path, count }))
+        .sort((a, b) => b.count - a.count || a.path.localeCompare(b.path)),
+      updatedAt: new Date(now).toISOString(),
+    }
+  }
+
+  async persist() {
+    await this.state.storage.put('visitors', Object.fromEntries(this.visitors))
+  }
+
+  async fetch(request) {
+    await this.ready
+    const now = Date.now()
+
+    if (request.method === 'POST') {
+      let body = {}
+      try {
+        body = await request.json()
+      } catch {
+        return Response.json({ error: 'Invalid JSON' }, { status: 400 })
+      }
+      const id = String(body.id || '')
+      const path = presencePath(body.path)
+      if (!VISITOR_ID_RE.test(id)) {
+        return Response.json({ error: 'Invalid visitor' }, { status: 400 })
+      }
+      if (!path) return Response.json({ ok: true, skipped: true })
+      this.visitors.set(id, { at: now, path })
+      this.prune(now)
+      await this.persist()
+      return Response.json({ ok: true })
+    }
+
+    if (request.method === 'GET') {
+      return Response.json(this.snapshot(now))
+    }
+
+    return new Response('Method not allowed', { status: 405 })
+  }
 }
 
 function trimToGrid(items, max = IG_GRID_MAX) {
@@ -1095,7 +1191,43 @@ async function handleApi(request, env) {
       idFormat: 'S21-DLDLDL-MMYY',
       instagramConfigured: igSourceAvailable(env),
       reviewsConfigured: reviewsConfigured(env),
+      livePresence: Boolean(env.PRESENCE),
     })
+  }
+
+  if (path === '/api/presence' && request.method === 'POST') {
+    if (!env.PRESENCE) return json({ error: 'Presence unavailable' }, 503)
+    if (isLikelyBot(request)) return json({ ok: true, skipped: true })
+
+    let body
+    try {
+      body = await request.json()
+    } catch {
+      return json({ error: 'Invalid JSON' }, 400)
+    }
+
+    const id = String(body?.id || '')
+    const visitorPath = presencePath(body?.path)
+    if (!VISITOR_ID_RE.test(id)) return json({ error: 'Invalid visitor' }, 400)
+    if (!visitorPath) return json({ ok: true, skipped: true })
+
+    const stub = env.PRESENCE.get(env.PRESENCE.idFromName('salute21-live'))
+    const res = await stub.fetch('https://presence/beat', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, path: visitorPath }),
+    })
+    const data = await res.json().catch(() => ({ error: 'Presence failed' }))
+    return json(data, res.status)
+  }
+
+  if (path === '/api/presence' && request.method === 'GET') {
+    if (!isAdmin(request, env)) return json({ error: 'Unauthorized' }, 401)
+    if (!env.PRESENCE) return json({ error: 'Presence unavailable' }, 503)
+    const stub = env.PRESENCE.get(env.PRESENCE.idFromName('salute21-live'))
+    const res = await stub.fetch('https://presence/live', { method: 'GET' })
+    const data = await res.json().catch(() => ({ error: 'Presence failed' }))
+    return json(data, res.status)
   }
 
   if (path === '/api/reviews' && request.method === 'GET') {
