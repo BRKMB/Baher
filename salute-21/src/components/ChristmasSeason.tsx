@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
-import { Snowflake } from 'lucide-react'
 import { useI18n } from '../i18n/LanguageContext'
+
+const LIGHTS = 15
 
 const STORAGE_KEY = 'salute21-christmas'
 
@@ -29,31 +30,19 @@ function ChristmasTree() {
   )
 }
 
-function Ornaments() {
+function Lights() {
   return (
-    <svg viewBox="0 0 160 198" className="christmas-ornaments" fill="none">
-      <defs>
-        <radialGradient id="ruby" cx="32%" cy="25%" r="76%">
-          <stop stopColor="#ffad90" />
-          <stop offset=".35" stopColor="#d33837" />
-          <stop offset=".9" stopColor="#760f22" />
-          <stop offset="1" stopColor="#b13f39" />
-        </radialGradient>
-        <radialGradient id="champagne" cx="32%" cy="25%" r="76%">
-          <stop stopColor="#fffbeb" />
-          <stop offset=".55" stopColor="#f0cd82" />
-          <stop offset="1" stopColor="#986327" />
-        </radialGradient>
-      </defs>
-      <g stroke="#e3c481">
-        <path d="M30 0v74m49-74v133m53-133v67" />
-        <path fill="#e3c481" d="M26 74h8v5h-8zm47 59h12v7H73z" />
-        <circle cx="30" cy="96" r="18" fill="url(#champagne)" />
-        <circle cx="79" cy="166" r="27" fill="url(#ruby)" />
-        <path d="M53 160q26 9 52 0m-52 11q26 9 52 0" />
-      </g>
-      <path fill="#ffe2a0" d="m132 63 4 17 15 4-15 4-4 17-4-17-15-4 15-4z" />
-    </svg>
+    <div className="christmas-lights" aria-hidden>
+      {Array.from({ length: LIGHTS }, (_, i) => (
+        <span
+          key={i}
+          style={{
+            left: `${((i + 0.5) / LIGHTS) * 100}%`,
+            animationDelay: `${i * 0.22}s`,
+          }}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -76,23 +65,8 @@ export function ChristmasSeason({ children }: { children: ReactNode }) {
       {enabled && (
         <>
           <div className="christmas-banner" role="status">
-            <Snowflake aria-hidden size={16} />
-            {t('christmasBanner')}
-            <Snowflake aria-hidden size={16} />
-          </div>
-          <div className="christmas-decor" aria-hidden>
-            <Ornaments />
-            {Array.from({ length: 24 }, (_, i) => (
-              <span
-                key={i}
-                style={{
-                  left: `${2 + i * 4}%`,
-                  top: `${(i * 37) % 100}%`,
-                  animationDelay: `${-i * 1.3}s`,
-                  animationDuration: `${8 + (i % 5)}s`,
-                }}
-              />
-            ))}
+            <span>{t('christmasBanner')}</span>
+            <Lights />
           </div>
         </>
       )}

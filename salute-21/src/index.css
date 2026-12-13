@@ -2023,57 +2023,76 @@ html.splash-lock body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  background: linear-gradient(90deg, #0c251e, #1b4837, #0c251e);
-  border-bottom: 1px solid #d4b56a80;
-  color: var(--color-champagne);
-  font-size: clamp(0.625rem, 3vw, 0.75rem);
+  overflow: visible;
+  background: linear-gradient(90deg, #0c0b0a, #17261f 48%, #0c0b0a);
+  border-bottom: 1px solid rgb(212 181 106 / 28%);
+  color: #f3e6c8;
+  font-size: clamp(0.625rem, 2.6vw, 0.72rem);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
 }
 
-.christmas-banner svg {
-  color: #f0cf88;
-}
-
-.christmas-decor {
+.christmas-lights {
   position: absolute;
-  top: var(--site-banner-offset);
-  inset-inline: 0;
-  height: 100svh;
-  overflow: hidden;
+  inset: auto 0 -4px;
+  height: 10px;
   pointer-events: none;
-  z-index: 1;
 }
 
-.christmas-ornaments {
+.christmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 2%;
+  right: 2%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%) 8%, rgb(255 255 255 / 45%) 92%, transparent);
+}
+
+.christmas-lights span {
   position: absolute;
   top: 0;
-  left: 4%;
-  width: min(25vw, 6rem);
-  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 28%));
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff, var(--bulb) 48%, var(--bulb-core));
+  box-shadow: 0 0 9px 2px var(--bulb-glow);
 }
 
-.christmas-decor span {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #fffbec;
-  box-shadow: 0 0 6px #ffe1a5;
-  opacity: 0.6;
+.christmas-lights span:nth-child(3n + 1) {
+  --bulb: #ff5a66;
+  --bulb-core: #c41828;
+  --bulb-glow: rgb(255 70 86 / 70%);
+}
+
+.christmas-lights span:nth-child(3n + 2) {
+  --bulb: #3ddea0;
+  --bulb-core: #0e8f5b;
+  --bulb-glow: rgb(40 220 140 / 65%);
+}
+
+.christmas-lights span:nth-child(3n) {
+  --bulb: #5b8dff;
+  --bulb-core: #1d4ed8;
+  --bulb-glow: rgb(70 130 255 / 70%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .christmas-decor span {
-    animation: snowfall linear infinite;
+  .christmas-lights span {
+    animation: christmas-glow 3.2s ease-in-out infinite;
   }
 
-  @keyframes snowfall {
-    0% { transform: translate(0, -20svh); opacity: 0; }
-    35% { opacity: 0.85; }
-    100% { transform: translate(1.5rem, 28svh); opacity: 0; }
+  @keyframes christmas-glow {
+    0%, 100% { opacity: 0.38; }
+    45% { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-lights span {
+    opacity: 0.85;
   }
 }
 
