@@ -31,7 +31,7 @@ export function MenuHeader({ onShowQr }: { onShowQr: () => void }) {
         <span className="max-[440px]:hidden">{t('reserveCta')}</span>
         <span className="min-[440px]:hidden">{t('reserveShort')}</span>
       </Link>
-      <div ref={tools.rootRef} className="relative">
+      <div ref={tools.rootRef} className="sm:relative">
         <button
           type="button"
           className="flex size-10 items-center justify-center text-champagne sm:hidden"
@@ -57,7 +57,7 @@ export function MenuHeader({ onShowQr }: { onShowQr: () => void }) {
           </a>
           <button type="button" onClick={onShowQr} aria-label={t('menuQrTitle')}>
             <QrCode className="size-5" />
-            <span className="sm:hidden">{t('menuQrTitle')}</span>
+            <span className="sm:hidden">QR</span>
           </button>
         </div>
       </div>

@@ -847,7 +847,7 @@ export function MenuPage() {
                   data-active={active ? 'true' : 'false'}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => jumpTo(item.pageIndex)}
-                  className={`menu-cat-nav__btn h-11 shrink-0 border-b-2 pt-0.5 text-[11px] font-medium tracking-[0.12em] uppercase transition ${
+                  className={`menu-cat-nav__btn shrink-0 border-b-2 pt-0.5 text-[11px] font-medium tracking-[0.12em] uppercase transition ${
                     active
                       ? 'border-gold text-gold'
                       : 'border-transparent text-white/70 hover:text-white'

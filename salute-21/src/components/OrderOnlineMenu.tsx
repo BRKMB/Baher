@@ -46,12 +46,13 @@ export function OrderOnlineMenu({
       ? 'absolute bottom-full left-0 z-50 mb-2 min-w-[12.5rem] overflow-hidden rounded-xl border border-white/15 bg-[#1a1612] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
       : variant === 'mobile'
         ? 'mt-2 w-full overflow-hidden rounded-xl border border-white/15 bg-white/5 py-1'
-        : `absolute top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-white/15 bg-[#1a1612] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ${
-            variant === 'menu' ? 'left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0' : 'right-0'
-          }`
+        : variant === 'menu'
+          ? 'menu-order-panel'
+          : 'absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-white/15 bg-[#1a1612] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
 
-  const linkClass =
-    'flex w-full items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white'
+  const linkClass = `flex w-full items-center text-left text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white ${
+    variant === 'menu' ? 'sm:gap-3 sm:px-3.5 sm:py-2.5' : 'gap-3 px-3.5 py-2.5'
+  }`
 
   const partnerLinks = partners.map((p) => (
     <a
@@ -78,7 +79,7 @@ export function OrderOnlineMenu({
   ))
 
   return (
-    <div ref={rootRef} className={`relative ${variant === 'mobile' ? 'w-full' : ''}`}>
+    <div ref={rootRef} className={variant === 'menu' ? 'sm:relative' : variant === 'mobile' ? 'w-full' : 'relative'}>
       <button
         type="button"
         className={triggerClass}

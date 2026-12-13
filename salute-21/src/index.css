@@ -55,27 +55,46 @@
     color: var(--color-gold);
   }
 
+  .menu-order-panel {
+    position: absolute;
+    top: 100%;
+    background: #1a1612;
+    border: 1px solid rgb(255 255 255 / 15%);
+  }
+
   @media (width < 40rem) {
-    .menu-header__tools {
-      position: absolute;
-      top: calc(100% + 0.5rem);
-      right: 0;
-      flex-direction: column;
-      width: 12rem;
-      padding: 0.5rem;
-      border-radius: 0.75rem;
-      border: 1px solid rgb(255 255 255 / 15%);
-      background: #1a1612;
-      box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+    /* Use the category strip's space without moving or covering the flip-book. */
+    .menu-header:has([aria-expanded="true"]) + .menu-cat-bar {
+      visibility: hidden;
     }
 
-    .menu-header__tools > * {
-      width: 100%;
-      min-height: 2.75rem;
-      justify-content: flex-start;
-      gap: 0.75rem;
-      padding-inline: 0.75rem;
-      font-size: 0.875rem;
+    .menu-header__tools,
+    .menu-order-panel {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      height: calc(var(--menu-tab-height) + 2px);
+      background: #211c16;
+      border-block: 1px solid rgb(212 181 106 / 28%);
+      border-inline: none;
+      justify-content: space-evenly;
+      font-size: 0.8125rem;
+    }
+
+    .menu-order-panel {
+      display: flex;
+    }
+
+    .menu-header__tools > *,
+    .menu-order-panel > a {
+      min-height: var(--menu-tab-height);
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0;
+    }
+
+    .menu-order-panel > a + a {
+      border-left: 1px solid rgb(212 181 106 / 28%);
     }
 
     .menu-header__tools svg {
@@ -86,6 +105,16 @@
   @media (width >= 40rem) {
     .menu-header {
       padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
+    }
+
+    .menu-order-panel {
+      right: 0;
+      width: 12rem;
+      margin-top: 0.5rem;
+      padding-block: 0.25rem;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
     }
   }
 
@@ -302,6 +331,10 @@
     }
   }
 
+  .menu-magazine {
+    --menu-tab-height: 2.75rem;
+  }
+
   .menu-cat-bar {
     background: #14110e;
   }
@@ -406,6 +439,7 @@
   }
 
   .menu-cat-nav__btn {
+    height: var(--menu-tab-height);
     -webkit-user-drag: none;
     user-drag: none;
   }
