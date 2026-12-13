@@ -1,13 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { useI18n } from '../i18n/LanguageContext'
 
-const LIGHTS = 17
-const COLORS = ['red', 'gold', 'green', 'blue'] as const
+const LIGHTS = 11
 
 function wireDrop(index: number) {
   const t = (index + 0.5) / LIGHTS
-  const y = (1 - t) ** 2 * 3 + 2 * (1 - t) * t * 34 + t ** 2 * 3
-  return `${(y / 40) * 100}%`
+  const y = (1 - t) ** 2 * 4 + 2 * (1 - t) * t * 22 + t ** 2 * 4
+  return `${(y / 28) * 100}%`
 }
 
 const STORAGE_KEY = 'salute21-christmas'
@@ -24,8 +23,12 @@ function ChristmasTree() {
   return (
     <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden>
       <path fill="#e9bd6d" d="M18 30h4v7h-4z" />
-      <path fill="#499975" stroke="#afe0b6" strokeLinejoin="round"
-        d="M20 7 11 19l4-1-7 9 5-1-7 8q14-3 28 0l-7-8 5 1-7-9 4 1z" />
+      <path
+        fill="#499975"
+        stroke="#afe0b6"
+        strokeLinejoin="round"
+        d="M20 7 11 19l4-1-7 9 5-1-7 8q14-3 28 0l-7-8 5 1-7-9 4 1z"
+      />
       <path fill="none" stroke="#ffe195" strokeWidth="1.4" d="M14 17q3 4 12 4m-15 5q8 3 17-1" />
       <path fill="#ffdf87" d="m20 0 1.8 4 4.2.4-3.2 2.8.9 4.2L20 9l-3.7 2.4.9-4.2L14 4.4l4.2-.4z" />
       <g fill="#d83d40" stroke="#ffb498" strokeWidth=".6">
@@ -40,17 +43,22 @@ function ChristmasTree() {
 function Lights() {
   return (
     <div className="christmas-lights" aria-hidden>
-      <svg viewBox="0 0 1000 40" preserveAspectRatio="none">
-        <path d="M0 3 Q 500 34 1000 3" fill="none" stroke="#8a7344" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+      <svg viewBox="0 0 1000 28" preserveAspectRatio="none">
+        <path
+          d="M0 5 Q 500 22 1000 5"
+          fill="none"
+          stroke="#7a6a4a"
+          strokeWidth="1.2"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
       {Array.from({ length: LIGHTS }, (_, i) => (
         <span
           key={i}
-          data-tone={COLORS[i % COLORS.length]}
           style={{
             left: `${((i + 0.5) / LIGHTS) * 100}%`,
             top: wireDrop(i),
-            animationDelay: `${i * 0.12}s`,
+            animationDelay: `${i * 0.55}s`,
           }}
         />
       ))}
@@ -75,12 +83,10 @@ export function ChristmasSeason({ children }: { children: ReactNode }) {
   return (
     <div className={`relative min-h-screen ${enabled ? 'salute-christmas' : ''}`}>
       {enabled && (
-        <>
-          <div className="christmas-banner" role="status">
-            <span>{t('christmasBanner')}</span>
-            <Lights />
-          </div>
-        </>
+        <div className="christmas-banner" role="status">
+          <span>{t('christmasBanner')}</span>
+          <Lights />
+        </div>
       )}
       <button
         type="button"
