@@ -1,7 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { useI18n } from '../i18n/LanguageContext'
 
-const LIGHTS = 15
+const LIGHTS = 17
+const COLORS = ['red', 'gold', 'green', 'blue'] as const
+
+function wireDrop(index: number) {
+  const t = (index + 0.5) / LIGHTS
+  const y = (1 - t) ** 2 * 3 + 2 * (1 - t) * t * 34 + t ** 2 * 3
+  return `${(y / 40) * 100}%`
+}
 
 const STORAGE_KEY = 'salute21-christmas'
 
@@ -33,12 +40,17 @@ function ChristmasTree() {
 function Lights() {
   return (
     <div className="christmas-lights" aria-hidden>
+      <svg viewBox="0 0 1000 40" preserveAspectRatio="none">
+        <path d="M0 3 Q 500 34 1000 3" fill="none" stroke="#8a7344" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+      </svg>
       {Array.from({ length: LIGHTS }, (_, i) => (
         <span
           key={i}
+          data-tone={COLORS[i % COLORS.length]}
           style={{
             left: `${((i + 0.5) / LIGHTS) * 100}%`,
-            animationDelay: `${i * 0.22}s`,
+            top: wireDrop(i),
+            animationDelay: `${i * 0.12}s`,
           }}
         />
       ))}

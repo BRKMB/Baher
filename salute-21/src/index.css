@@ -2011,7 +2011,7 @@ html.splash-lock body {
 }
 
 .salute-christmas {
-  --site-banner-offset: 2.5rem;
+  --site-banner-offset: 3.7rem;
   padding-top: var(--site-banner-offset);
 }
 
@@ -2021,8 +2021,11 @@ html.splash-lock body {
   z-index: 60;
   height: var(--site-banner-offset);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  padding-bottom: 0.3rem;
   overflow: visible;
   background: linear-gradient(90deg, #0c0b0a, #17261f 48%, #0c0b0a);
   border-bottom: 1px solid rgb(212 181 106 / 28%);
@@ -2030,69 +2033,116 @@ html.splash-lock body {
   font-size: clamp(0.625rem, 2.6vw, 0.72rem);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
 }
 
 .christmas-lights {
-  position: absolute;
-  inset: auto 0 -4px;
-  height: 10px;
+  position: relative;
+  width: min(100%, 76rem);
+  height: 1.9rem;
   pointer-events: none;
 }
 
-.christmas-lights::before {
-  content: "";
+.christmas-lights svg {
   position: absolute;
-  top: 3px;
-  left: 2%;
-  right: 2%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%) 8%, rgb(255 255 255 / 45%) 92%, transparent);
+  inset: 0 1% auto;
+  width: 98%;
+  height: 100%;
 }
 
 .christmas-lights span {
+  --bulb-bloom: 10px;
   position: absolute;
-  top: 0;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
+  width: 0.8rem;
+  height: 0.8rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #fff, var(--bulb) 48%, var(--bulb-core));
-  box-shadow: 0 0 9px 2px var(--bulb-glow);
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 32% 28%, #fff 0 14%, var(--bulb) 46%, var(--bulb-core) 80%);
+  box-shadow:
+    0 0 5px 1px #fff,
+    0 0 8px 2px var(--bulb),
+    0 0 22px var(--bulb-bloom) var(--bulb-glow);
 }
 
-.christmas-lights span:nth-child(3n + 1) {
-  --bulb: #ff5a66;
-  --bulb-core: #c41828;
-  --bulb-glow: rgb(255 70 86 / 70%);
+.christmas-lights span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.18rem;
+  width: 0.28rem;
+  height: 0.22rem;
+  transform: translateX(-50%);
+  border-radius: 1px 1px 0 0;
+  background: #4a3d2c;
 }
 
-.christmas-lights span:nth-child(3n + 2) {
-  --bulb: #3ddea0;
-  --bulb-core: #0e8f5b;
-  --bulb-glow: rgb(40 220 140 / 65%);
+.christmas-lights span[data-tone="red"] {
+  --bulb: #ff5d68;
+  --bulb-core: #c41626;
+  --bulb-glow: rgb(255 60 78 / 80%);
 }
 
-.christmas-lights span:nth-child(3n) {
-  --bulb: #5b8dff;
+.christmas-lights span[data-tone="gold"] {
+  --bulb: #ffe08a;
+  --bulb-core: #e39a12;
+  --bulb-glow: rgb(255 188 40 / 88%);
+}
+
+.christmas-lights span[data-tone="green"] {
+  --bulb: #43e3a4;
+  --bulb-core: #0d8d58;
+  --bulb-glow: rgb(36 220 140 / 78%);
+}
+
+.christmas-lights span[data-tone="blue"] {
+  --bulb: #6b9bff;
   --bulb-core: #1d4ed8;
-  --bulb-glow: rgb(70 130 255 / 70%);
+  --bulb-glow: rgb(70 130 255 / 82%);
+}
+
+@property --bulb-bloom {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 10px;
+}
+
+@media (min-width: 768px) {
+  .salute-christmas {
+    --site-banner-offset: 4.75rem;
+  }
+
+  .christmas-lights {
+    height: 2.75rem;
+  }
+
+  .christmas-lights span {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .christmas-lights span {
-    animation: christmas-glow 3.2s ease-in-out infinite;
+    animation: christmas-glow 1.35s ease-in-out infinite;
   }
 
   @keyframes christmas-glow {
-    0%, 100% { opacity: 0.38; }
-    45% { opacity: 1; }
+    0%, 100% {
+      transform: translateX(-50%) scale(0.62);
+      filter: brightness(0.28) saturate(0.7);
+      --bulb-bloom: 3px;
+    }
+    42% {
+      transform: translateX(-50%) scale(1.22);
+      filter: brightness(1.7) saturate(1.25);
+      --bulb-bloom: 18px;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .christmas-lights span {
-    opacity: 0.85;
+    filter: brightness(1.05);
   }
 }
 
@@ -2155,6 +2205,16 @@ html.splash-lock body {
   }
 }
 
+.salute-christmas .admin-page {
+  padding-top: calc(var(--site-banner-offset) + 5.75rem);
+}
+
+@media (min-width: 768px) {
+  .salute-christmas .admin-page {
+    padding-top: calc(var(--site-banner-offset) + 7.25rem);
+  }
+}
+
 @media (width < 40rem) and (height < 44rem) {
   .home-hero .brand-logo {
     font-size: 2.6rem;
@@ -2171,6 +2231,24 @@ html.splash-lock body {
 
   .home-hero .egypt-motif {
     display: none;
+  }
+}
+
+@media (width < 40rem) and (height < 40rem) {
+  .home-hero > .relative {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: 6rem;
+    padding-bottom: 1rem;
+  }
+
+  .home-hero .brand-logo {
+    margin-bottom: 0.25rem;
+    font-size: 2.35rem;
+  }
+
+  .home-hero h1 {
+    font-size: 2rem;
   }
 }
 
