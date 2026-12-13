@@ -6,9 +6,9 @@ const STORAGE_KEY = 'salute21-christmas'
 
 function readPreference() {
   try {
-    return localStorage.getItem(STORAGE_KEY) === '1'
+    return localStorage.getItem(STORAGE_KEY) !== '0'
   } catch {
-    return false
+    return true
   }
 }
 

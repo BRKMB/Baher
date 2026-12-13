@@ -9,7 +9,7 @@ export function Hero() {
   const { t, lang } = useI18n()
 
   return (
-    <section className="relative overflow-hidden grain">
+    <section className="home-hero relative overflow-hidden grain">
       <div className="absolute inset-0">
         <img
           src="/images/hero.jpg"
@@ -47,7 +47,7 @@ export function Hero() {
           </p>
           <EgyptMotif className="mt-6 max-w-md text-gold/80" />
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="hero-actions mt-10 flex flex-wrap items-center gap-3">
             <Link
               to="/reserve"
               className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold tracking-wide text-ink transition hover:bg-champagne"
