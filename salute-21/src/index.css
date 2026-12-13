@@ -2119,7 +2119,7 @@ html.splash-lock body {
   }
 }
 
-@media (width < 40rem) and (height < 42rem) {
+@media (width < 40rem) and (height < 44rem) {
   .home-hero .brand-logo {
     font-size: 2.6rem;
   }
