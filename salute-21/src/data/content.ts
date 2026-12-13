@@ -562,7 +562,7 @@ export const menu: MenuCategory[] = [
   },
   {
     id: 'shisha',
-    image: '/images/about-dining.jpg',
+    image: '/images/menu-shisha.jpg',
     note: {
       en: 'If you have any allergies, please inform us before placing your order.',
       pl: 'Jeśli masz alergie, poinformuj nas przed złożeniem zamówienia.',

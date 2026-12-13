@@ -840,11 +840,10 @@ export function MenuPage() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,181,106,0.07),transparent_55%)]" />
 
       <header className="menu-magazine__header relative z-50 flex shrink-0 flex-col bg-[#14110e]">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 sm:flex-nowrap sm:gap-3 sm:px-4 md:px-6">
-        <div className="menu-magazine__brand flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <div className="menu-magazine__bar">
           <Link
             to="/"
-            className="inline-flex size-9 shrink-0 items-center justify-center text-white/75 transition hover:text-white"
+            className="menu-magazine__close inline-flex size-9 items-center justify-center text-white/75 transition hover:text-white"
             aria-label={t('backHome')}
           >
             <X className="size-4" />
@@ -852,37 +851,35 @@ export function MenuPage() {
           <span className="menu-magazine__logo-clip">
             <BrandLogo
               tone="light"
-              className="menu-magazine__logo text-[1.7rem] opacity-95 sm:text-[1.95rem]"
+              className="menu-magazine__logo text-[1.65rem] opacity-95 sm:text-[1.95rem]"
             />
           </span>
-        </div>
-
-        <div className="menu-magazine__actions flex w-full shrink-0 items-center justify-end gap-1.5 sm:w-auto sm:gap-2.5 md:gap-3">
-          <LanguageFlagToggle solid={false} bare />
-          <a
-            href={brand.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex size-9 items-center justify-center text-white/80 transition hover:text-white"
-            aria-label={`Instagram ${brand.instagramHandle}`}
-          >
-            <InstagramIcon className="size-5" />
-          </a>
-          <OrderOnlineMenu variant="menu" />
-          <button
-            type="button"
-            onClick={() => setShowQr(true)}
-            className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase transition hover:text-white"
-          >
-            QR
-          </button>
+          <div className="menu-magazine__tools">
+            <LanguageFlagToggle solid={false} bare />
+            <a
+              href={brand.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex size-9 items-center justify-center text-white/80 transition hover:text-white"
+              aria-label={`Instagram ${brand.instagramHandle}`}
+            >
+              <InstagramIcon className="size-5" />
+            </a>
+            <OrderOnlineMenu variant="menu" />
+            <button
+              type="button"
+              onClick={() => setShowQr(true)}
+              className="px-1 text-[11px] font-semibold tracking-[0.18em] text-gold uppercase transition hover:text-white"
+            >
+              QR
+            </button>
+          </div>
           <Link
             to="/reserve"
-            className="rounded-full bg-white px-2.5 py-1.5 text-[11px] font-semibold tracking-wide text-ink transition hover:bg-gold sm:px-4 sm:py-2 sm:text-xs"
+            className="menu-magazine__book rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold tracking-wide text-ink transition hover:bg-gold sm:px-4 sm:py-2 sm:text-xs"
           >
             {t('reserveCta')}
           </Link>
-        </div>
         </div>
         <div id="menu-order-slot" />
       </header>
