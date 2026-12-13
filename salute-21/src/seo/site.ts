@@ -29,7 +29,7 @@ export const SEO_PAGES: Record<SeoPageId, SeoPageConfig> = {
     path: '/menu',
     title: 'Menu — Salute 21 Restaurant Warsaw | Pizza, Burgers, Turkish & Drinks',
     description:
-      'Salute 21 menu: smash burgers with fries, 32 cm wood-fired pizza, sides, Turkish specials, hot & cold coffee, tea and soft drinks. Wola, Warsaw.',
+      'Salute 21 menu: burgers, sides, Turkish specials, pizza from 12:00, coffee, desserts, beer and shisha. Wola, Warsaw.',
     keywords:
       'Salute 21 menu, pizza Warsaw, burger Wola, Turkish food Warsaw, coffee Warszawa, restauracja menu',
     ogType: 'restaurant.menu',
@@ -104,19 +104,19 @@ export function buildRestaurantJsonLd() {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-        opens: '10:00',
+        opens: '11:00',
         closes: '23:00',
       },
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Friday', 'Saturday'],
-        opens: '10:00',
+        opens: '11:00',
         closes: '23:30',
       },
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: 'Sunday',
-        opens: '10:00',
+        opens: '11:00',
         closes: '21:00',
       },
     ],

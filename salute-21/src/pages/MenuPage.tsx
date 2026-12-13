@@ -34,7 +34,11 @@ const catTitle: Record<MenuCategory['id'], TranslationKey> = {
   lunch: 'cat_lunch',
   hot_coffee: 'cat_hot_coffee',
   cold_coffee: 'cat_cold_coffee',
+  desserts: 'cat_desserts',
   cold_drinks: 'cat_cold_drinks',
+  bottled_beer: 'cat_bottled_beer',
+  draught_beer: 'cat_draught_beer',
+  shisha: 'cat_shisha',
 }
 
 const catSub: Record<MenuCategory['id'], TranslationKey> = {
@@ -46,7 +50,11 @@ const catSub: Record<MenuCategory['id'], TranslationKey> = {
   lunch: 'cat_lunch_sub',
   hot_coffee: 'cat_hot_coffee_sub',
   cold_coffee: 'cat_cold_coffee_sub',
+  desserts: 'cat_desserts_sub',
   cold_drinks: 'cat_cold_drinks_sub',
+  bottled_beer: 'cat_bottled_beer_sub',
+  draught_beer: 'cat_draught_beer_sub',
+  shisha: 'cat_shisha_sub',
 }
 
 type ItemPageSlice = {
@@ -236,9 +244,9 @@ const CoverRight = forwardRef<HTMLDivElement>(function CoverRight(_props, ref) {
   const menuUrl =
     typeof window !== 'undefined' ? `${window.location.origin}/menu` : 'https://salute21.com/menu'
   const hours = [
-    { day: t('dayMonThu'), time: '10–23' },
-    { day: t('dayFriSat'), time: '10–23:30' },
-    { day: t('daySun'), time: '10–21' },
+    { day: t('dayMonThu'), time: '11–23' },
+    { day: t('dayFriSat'), time: '11–23:30' },
+    { day: t('daySun'), time: '11–21' },
   ]
 
   return (
@@ -831,8 +839,9 @@ export function MenuPage() {
       />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,181,106,0.07),transparent_55%)]" />
 
-      <header className="menu-magazine__header relative z-30 flex shrink-0 items-center justify-between gap-2 bg-[#14110e] px-3 sm:gap-3 sm:px-4 md:px-6">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+      <header className="menu-magazine__header relative z-50 flex shrink-0 flex-col bg-[#14110e]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 sm:flex-nowrap sm:gap-3 sm:px-4 md:px-6">
+        <div className="menu-magazine__brand flex min-w-0 items-center gap-2 sm:gap-2.5">
           <Link
             to="/"
             className="inline-flex size-9 shrink-0 items-center justify-center text-white/75 transition hover:text-white"
@@ -840,13 +849,15 @@ export function MenuPage() {
           >
             <X className="size-4" />
           </Link>
-          <BrandLogo
-            tone="light"
-            className="menu-magazine__logo max-w-[40vw] text-[1.45rem] opacity-95 sm:max-w-none sm:text-[1.95rem]"
-          />
+          <span className="menu-magazine__logo-clip">
+            <BrandLogo
+              tone="light"
+              className="menu-magazine__logo text-[1.7rem] opacity-95 sm:text-[1.95rem]"
+            />
+          </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 md:gap-3">
+        <div className="menu-magazine__actions flex w-full shrink-0 items-center justify-end gap-1.5 sm:w-auto sm:gap-2.5 md:gap-3">
           <LanguageFlagToggle solid={false} bare />
           <a
             href={brand.instagram}
@@ -872,11 +883,13 @@ export function MenuPage() {
             {t('reserveCta')}
           </Link>
         </div>
+        </div>
+        <div id="menu-order-slot" />
       </header>
 
       <nav
         aria-label={t('menuQuickNav')}
-        className="menu-cat-bar relative z-30 shrink-0 border-y border-white/10"
+        className="menu-cat-bar relative z-20 shrink-0 border-y border-white/10"
       >
         <div ref={navRef} className="menu-cat-nav px-3 py-1.5 sm:px-4 sm:py-2.5 md:py-3">
           <div className="flex w-max gap-1.5 sm:gap-2 md:gap-2.5">

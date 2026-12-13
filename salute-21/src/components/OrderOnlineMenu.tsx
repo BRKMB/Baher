@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronDown, ShoppingBag } from 'lucide-react'
 import { brand } from '../data/content'
 import { useI18n } from '../i18n/LanguageContext'
@@ -30,12 +31,14 @@ export function OrderOnlineMenu({
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
 
   useEffect(() => {
     if (!open) return
     const onPointer = (e: MouseEvent | TouchEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
+      const target = e.target as Node
+      if (!rootRef.current?.contains(target) && !panelRef.current?.contains(target)) setOpen(false)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
@@ -71,6 +74,31 @@ export function OrderOnlineMenu({
   const linkClass =
     'flex w-full items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white'
 
+  const partnerLinks = partners.map((p) => (
+    <a
+      key={p.key}
+      role="menuitem"
+      href={p.href()}
+      target="_blank"
+      rel="noreferrer"
+      className={linkClass}
+      onClick={() => {
+        setOpen(false)
+        onNavigate?.()
+      }}
+    >
+      <img
+        src={p.logo}
+        alt=""
+        width={28}
+        height={28}
+        className="size-7 shrink-0 rounded-[7px] object-cover shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+        aria-hidden
+      />
+      {t(p.labelKey)}
+    </a>
+  ))
+
   return (
     <div ref={rootRef} className={`relative ${variant === 'mobile' ? 'w-full' : ''}`}>
       <button
@@ -94,34 +122,24 @@ export function OrderOnlineMenu({
         />
       </button>
 
-      {open && (
-        <div id={menuId} role="menu" className={panelClass}>
-          {partners.map((p) => (
-            <a
-              key={p.key}
-              role="menuitem"
-              href={p.href()}
-              target="_blank"
-              rel="noreferrer"
-              className={linkClass}
-              onClick={() => {
-                setOpen(false)
-                onNavigate?.()
-              }}
+      {open &&
+        (variant === 'menu' && typeof document !== 'undefined' && document.getElementById('menu-order-slot') ? (
+          createPortal(
+            <div
+              ref={panelRef}
+              id={menuId}
+              role="menu"
+              className="mx-3 mb-2 overflow-hidden rounded-xl border border-white/15 bg-[#1a1612] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
             >
-              <img
-                src={p.logo}
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 shrink-0 rounded-[7px] object-cover shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
-                aria-hidden
-              />
-              {t(p.labelKey)}
-            </a>
-          ))}
-        </div>
-      )}
+              {partnerLinks}
+            </div>,
+            document.getElementById('menu-order-slot')!,
+          )
+        ) : (
+          <div ref={panelRef} id={menuId} role="menu" className={panelClass}>
+            {partnerLinks}
+          </div>
+        ))}
     </div>
   )
 }

@@ -41,7 +41,11 @@ export type MenuCategoryId =
   | 'lunch'
   | 'hot_coffee'
   | 'cold_coffee'
+  | 'desserts'
   | 'cold_drinks'
+  | 'bottled_beer'
+  | 'draught_beer'
+  | 'shisha'
 
 export type MenuCategory = {
   id: MenuCategoryId
@@ -56,8 +60,8 @@ export const menu: MenuCategory[] = [
     id: 'burgers',
     image: '/images/menu-burgers.jpg',
     note: {
-      en: 'Burger add-ons: extra patty +10 zł · fries +8 zł',
-      pl: 'Dodatki do burgera: dodatkowy kotlet +10 zł · frytki +8 zł',
+      en: 'Burger add-ons: extra patty +10 zł · fries +8 zł. Every patty weighs 80 g. Groups of 4 or more: 12% service charge.',
+      pl: 'Dodatki do burgera: dodatkowy kotlet +10 zł · frytki +8 zł. Każdy kotlet waży 80 g. Grupy od 4 osób: serwis 12%.',
     },
     items: [
       {
@@ -77,6 +81,14 @@ export const menu: MenuCategory[] = [
         price: 39,
       },
       {
+        name: { en: 'Triple Trouble', pl: 'Triple Trouble' },
+        desc: {
+          en: 'Classic burger with a triple patty',
+          pl: 'Klasyczny burger z potrójnym kotletem',
+        },
+        price: 49,
+      },
+      {
         name: { en: 'Cheddar Spell', pl: 'Cheddar Spell' },
         desc: {
           en: 'Burger with a single patty and melted cheddar cheese',
@@ -93,12 +105,44 @@ export const menu: MenuCategory[] = [
         price: 42,
       },
       {
+        name: { en: 'Melt Cheese Show', pl: 'Melt Cheese Show' },
+        desc: {
+          en: 'Burger with a double patty and melted cheese',
+          pl: 'Burger z podwójnym kotletem i roztopionym serem',
+        },
+        price: 52,
+      },
+      {
+        name: { en: 'Master Midas Melt', pl: 'Master Midas Melt' },
+        desc: {
+          en: 'Double patty, crispy fried onion, cheese cutlet',
+          pl: 'Podwójny kotlet, chrupiąca smażona cebula i kotlet serowy',
+        },
+        price: 45,
+      },
+      {
+        name: { en: 'Reverse Burger', pl: 'Reverse Burger' },
+        desc: {
+          en: 'Single patty burger with cheddar cheese',
+          pl: 'Burger z pojedynczym kotletem i serem cheddar',
+        },
+        price: 39,
+      },
+      {
         name: { en: 'Crispy Ritual', pl: 'Crispy Ritual' },
         desc: {
           en: 'Burger with a single crispy chicken patty',
           pl: 'Burger z pojedynczym chrupiącym kotletem z kurczaka',
         },
         price: 27,
+      },
+      {
+        name: { en: 'Truffle Maker', pl: 'Truffle Maker' },
+        desc: {
+          en: 'Burger with a single patty and truffle mayonnaise',
+          pl: 'Burger z pojedynczym kotletem i majonezem truflowym',
+        },
+        price: 35,
       },
       {
         name: { en: 'Crispy Chaos', pl: 'Crispy Chaos' },
@@ -133,14 +177,6 @@ export const menu: MenuCategory[] = [
         },
         price: 36,
       },
-      {
-        name: { en: 'Truffle Maker', pl: 'Truffle Maker' },
-        desc: {
-          en: 'Burger with a single patty and truffle mayonnaise',
-          pl: 'Burger z pojedynczym kotletem i majonezem truflowym',
-        },
-        price: 35,
-      },
     ],
   },
   {
@@ -158,7 +194,7 @@ export const menu: MenuCategory[] = [
           en: 'Crispy sweet potato fries',
           pl: 'Chrupiące frytki z batata',
         },
-        price: 22,
+        price: 24,
       },
       {
         name: { en: 'Truffries', pl: 'Truffries' },
@@ -166,7 +202,7 @@ export const menu: MenuCategory[] = [
           en: 'Special fries with truffle oil and parmesan',
           pl: 'Specjalne frytki z olejem truflowym i parmezanem',
         },
-        price: 18,
+        price: 25,
       },
       {
         name: { en: 'Onion Orbit', pl: 'Onion Orbit' },
@@ -174,7 +210,7 @@ export const menu: MenuCategory[] = [
           en: 'Crispy onion rings (6 pcs.)',
           pl: 'Chrupiące krążki cebulowe (6 szt.)',
         },
-        price: 15,
+        price: 18,
       },
       {
         name: { en: 'Mozza Code', pl: 'Mozza Code' },
@@ -343,9 +379,19 @@ export const menu: MenuCategory[] = [
         price: 9,
       },
       {
+        name: { en: 'Turkish Coffee', pl: 'Kawa turecka' },
+        desc: { en: '', pl: '' },
+        price: 12,
+      },
+      {
         name: { en: 'Americano', pl: 'Americano' },
         desc: { en: '', pl: '' },
         price: 14,
+      },
+      {
+        name: { en: 'Dibek Coffee', pl: 'Kawa dibek' },
+        desc: { en: '', pl: '' },
+        price: 15,
       },
       {
         name: { en: 'Latte', pl: 'Latte' },
@@ -391,26 +437,64 @@ export const menu: MenuCategory[] = [
     ],
   },
   {
+    id: 'desserts',
+    image: '/images/menu-tea.jpg',
+    items: [
+      {
+        name: { en: 'Baklava (1 slice)', pl: 'Baklava (1 kawałek)' },
+        desc: { en: '', pl: '' },
+        price: 18,
+      },
+      {
+        name: { en: 'Honey Cake', pl: 'Miodownik' },
+        desc: { en: '', pl: '' },
+        price: 23,
+      },
+    ],
+  },
+  {
     id: 'cold_drinks',
     image: '/images/menu-cold-drinks.jpg',
     items: [
       {
-        name: {
-          en: 'Cola / Zero / Fanta / Sprite',
-          pl: 'Cola / Zero / Fanta / Sprite',
-        },
+        name: { en: 'Ayran', pl: 'Ayran' },
         desc: { en: '', pl: '' },
-        price: '10 / 13',
+        price: 10,
       },
       {
-        name: { en: 'Cappy', pl: 'Cappy' },
+        name: { en: 'Sparkling Water (Sade Soda)', pl: 'Woda gazowana (Sade Soda)' },
+        desc: { en: '', pl: '' },
+        price: 10,
+      },
+      {
+        name: { en: 'Kropla Beskidu (0.33 l)', pl: 'Kropla Beskidu (0,33 l)' },
+        desc: { en: '', pl: '' },
+        price: 8,
+      },
+      {
+        name: { en: 'Kropla Delice (0.33 l)', pl: 'Kropla Delice (0,33 l)' },
+        desc: { en: '', pl: '' },
+        price: 8,
+      },
+      {
+        name: { en: 'Cappy Juice (0.25 l)', pl: 'Sok Cappy (0,25 l)' },
         desc: { en: '', pl: '' },
         price: 11,
       },
       {
-        name: { en: 'FuseTea', pl: 'FuseTea' },
+        name: { en: 'Fuze Tea (0.25 l)', pl: 'Fuze Tea (0,25 l)' },
         desc: { en: '', pl: '' },
         price: 12,
+      },
+      {
+        name: { en: 'Coca-Cola / Zero / Original (0.25 l)', pl: 'Coca-Cola / Zero / Original (0,25 l)' },
+        desc: { en: '', pl: '' },
+        price: 13,
+      },
+      {
+        name: { en: 'Fanta / Sprite / Kinley (0.25 l)', pl: 'Fanta / Sprite / Kinley (0,25 l)' },
+        desc: { en: '', pl: '' },
+        price: 13,
       },
       {
         name: { en: 'Lemonade', pl: 'Lemoniada' },
@@ -418,9 +502,103 @@ export const menu: MenuCategory[] = [
         price: 15,
       },
       {
-        name: { en: 'Non-alcoholic beer', pl: 'Piwo bezalkoholowe' },
+        name: { en: 'Corona Extra / Cero 0.0% (0.33 l)', pl: 'Corona Extra / Cero 0.0% (0,33 l)' },
         desc: { en: '', pl: '' },
         price: 15,
+      },
+    ],
+  },
+  {
+    id: 'bottled_beer',
+    image: '/images/highlight-bar.jpg',
+    items: [
+      {
+        name: { en: 'Tyskie Gronie', pl: 'Tyskie Gronie' },
+        desc: { en: '', pl: '' },
+        price: 16,
+      },
+      {
+        name: { en: 'Birra Moretti', pl: 'Birra Moretti' },
+        desc: { en: '', pl: '' },
+        price: 17,
+      },
+      {
+        name: { en: 'Budweiser (Bottle)', pl: 'Budweiser (butelka)' },
+        desc: { en: '', pl: '' },
+        price: 17,
+      },
+      {
+        name: { en: 'Corona Extra (Bottle)', pl: 'Corona Extra (butelka)' },
+        desc: { en: '', pl: '' },
+        price: 19,
+      },
+      {
+        name: { en: 'Heineken (Bottle)', pl: 'Heineken (butelka)' },
+        desc: { en: '', pl: '' },
+        price: 20,
+      },
+      {
+        name: { en: 'Carlsberg', pl: 'Carlsberg' },
+        desc: { en: '', pl: '' },
+        price: 20,
+      },
+    ],
+  },
+  {
+    id: 'draught_beer',
+    image: '/images/unsplash-cocktail.jpg',
+    items: [
+      {
+        name: { en: 'Bud', pl: 'Bud' },
+        desc: { en: '', pl: '' },
+        price: 14,
+      },
+      {
+        name: { en: "Beck's", pl: "Beck's" },
+        desc: { en: '', pl: '' },
+        price: 14,
+      },
+    ],
+  },
+  {
+    id: 'shisha',
+    image: '/images/about-dining.jpg',
+    note: {
+      en: 'If you have any allergies, please inform us before placing your order.',
+      pl: 'Jeśli masz alergie, poinformuj nas przed złożeniem zamówienia.',
+    },
+    items: [
+      {
+        name: { en: 'House Shisha', pl: 'Shisha House' },
+        desc: {
+          en: 'Apple, lemon, orange, grape',
+          pl: 'Jabłko, cytryna, pomarańcza, winogrono',
+        },
+        price: 69,
+      },
+      {
+        name: { en: 'Tropical Shisha', pl: 'Shisha tropikalna' },
+        desc: {
+          en: 'Exotic fruit blends: mango, melon, berries, citrus mix, ice mix',
+          pl: 'Egzotyczne mieszanki owocowe: mango, melon, jagody, mix cytrusowy, mix lodowy',
+        },
+        price: 99,
+      },
+      {
+        name: { en: 'Mumbai', pl: 'Mumbai' },
+        desc: {
+          en: 'Spicy and aromatic blends',
+          pl: 'Mieszanki ostre i aromatyczne',
+        },
+        price: 119,
+      },
+      {
+        name: { en: 'Dark', pl: 'Dark' },
+        desc: {
+          en: 'Ultra-premium dark leaf selection',
+          pl: 'Selekcja ultra-premium ciemnego liścia',
+        },
+        price: 125,
       },
     ],
   },

@@ -11,9 +11,9 @@ export function Contact() {
 
   // Google Maps (Salute 21 · Kasprzaka 24A)
   const hours = [
-    { day: t('dayMonThu'), time: '10:00 – 23:00', note: t('hoursNoteLunch') },
-    { day: t('dayFriSat'), time: '10:00 – 23:30', note: t('hoursNoteLunch') },
-    { day: t('daySun'), time: '10:00 – 21:00', note: t('hoursNoteLunch') },
+    { day: t('dayMonThu'), time: '11:00 – 23:00', note: t('hoursNoteLunch') },
+    { day: t('dayFriSat'), time: '11:00 – 23:30', note: t('hoursNoteLunch') },
+    { day: t('daySun'), time: '11:00 – 21:00', note: t('hoursNoteLunch') },
   ]
 
   return (
