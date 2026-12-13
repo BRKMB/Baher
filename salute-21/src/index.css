@@ -2052,15 +2052,42 @@ html.splash-lock body {
 }
 
 .christmas-lights span {
+  --bulb: #e8c36a;
+  --bulb-core: #b8842a;
+  --bulb-glow: rgb(232 180 70 / 28%);
   position: absolute;
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 50%;
   transform: translateX(-50%);
-  background: radial-gradient(circle at 35% 30%, #fff8e8 0 16%, #e8c36a 58%, #b8842a 100%);
+  background: radial-gradient(circle at 35% 30%, #fff8e8 0 16%, var(--bulb) 58%, var(--bulb-core) 100%);
   box-shadow:
-    0 0 3px 1px rgb(255 220 150 / 35%),
-    0 0 7px 1px rgb(232 180 70 / 18%);
+    0 0 3px 1px rgb(255 248 230 / 28%),
+    0 0 7px 1px var(--bulb-glow);
+}
+
+.christmas-lights span[data-tone='red'] {
+  --bulb: #e56a72;
+  --bulb-core: #b4232f;
+  --bulb-glow: rgb(220 70 82 / 26%);
+}
+
+.christmas-lights span[data-tone='gold'] {
+  --bulb: #f0d078;
+  --bulb-core: #c9922a;
+  --bulb-glow: rgb(240 196 80 / 32%);
+}
+
+.christmas-lights span[data-tone='green'] {
+  --bulb: #4ecf9a;
+  --bulb-core: #1a8a58;
+  --bulb-glow: rgb(50 200 130 / 24%);
+}
+
+.christmas-lights span[data-tone='blue'] {
+  --bulb: #7aa4f0;
+  --bulb-core: #2f5fc4;
+  --bulb-glow: rgb(90 140 230 / 24%);
 }
 
 .christmas-lights span::before {

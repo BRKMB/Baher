@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { useI18n } from '../i18n/LanguageContext'
 
-const LIGHTS = 11
+const LIGHTS = 12
+const COLORS = ['red', 'gold', 'green', 'blue'] as const
 
 function wireDrop(index: number) {
   const t = (index + 0.5) / LIGHTS
@@ -55,6 +56,7 @@ function Lights() {
       {Array.from({ length: LIGHTS }, (_, i) => (
         <span
           key={i}
+          data-tone={COLORS[i % COLORS.length]}
           style={{
             left: `${((i + 0.5) / LIGHTS) * 100}%`,
             top: wireDrop(i),
