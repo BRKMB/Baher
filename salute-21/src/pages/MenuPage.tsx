@@ -14,9 +14,8 @@ import { QRCodeSVG } from 'qrcode.react'
 import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react'
 import { BrandLogo } from '../components/BrandLogo'
 import { InstagramIcon } from '../components/icons'
-import { LanguageFlagToggle } from '../components/LanguageFlagToggle'
+import { MenuHeader } from '../components/MenuHeader'
 import { MenuDietBadge, MenuDietLegend, type MenuDietTag } from '../components/MenuDietIcons'
-import { OrderOnlineMenu } from '../components/OrderOnlineMenu'
 import { Seo } from '../components/Seo'
 import { brand, menu, type MenuCategory, type MenuItem } from '../data/content'
 import { buildMenuJsonLd } from '../seo/site'
@@ -528,11 +527,9 @@ export function MenuPage() {
   const bookRef = useRef<FlipApi | null>(null)
   const navRef = useRef<HTMLDivElement | null>(null)
   const slotRef = useRef<HTMLDivElement | null>(null)
-  const dimsLockedRef = useRef(false)
   const [page, setPage] = useState(0)
   const [pageCount, setPageCount] = useState(0)
   const [dims, setDims] = useState<{ w: number; h: number; mobile: boolean } | null>(null)
-  const [bookEpoch, setBookEpoch] = useState(0)
   const [showQr, setShowQr] = useState(false)
 
   const COVER_PAGES = 2
@@ -573,9 +570,8 @@ export function MenuPage() {
     return active
   }, [page, categoryPageStarts])
 
-  // Size the flip-book once from the slot, then lock.
-  // Continuous ResizeObserver → dims → remount was the grow/shrink glitch on page 1.
-  useEffect(() => {
+  // Measure the available space on viewport changes, never the book itself.
+  useLayoutEffect(() => {
     const slot = slotRef.current
     if (!slot) return
 
@@ -583,7 +579,7 @@ export function MenuPage() {
       const mobile = window.innerWidth < 768
       const pad = mobile ? 6 : 16
       const availW = Math.max(220, Math.floor(slot.clientWidth - pad))
-      const availH = Math.max(280, Math.floor(slot.clientHeight - pad))
+      const availH = Math.max(1, Math.floor(slot.clientHeight - pad))
       const ratio = mobile ? 1.48 : 1.42
 
       let pageW: number
@@ -612,7 +608,7 @@ export function MenuPage() {
       return { w: pageW, h: pageH, mobile }
     }
 
-    const commit = (forceRemount: boolean) => {
+    const commit = () => {
       const next = compute()
       setDims((prev) => {
         if (
@@ -625,25 +621,18 @@ export function MenuPage() {
         }
         return next
       })
-      if (forceRemount) setBookEpoch((n) => n + 1)
-      dimsLockedRef.current = true
     }
 
-    // Initial measure after layout — then stay locked unless orientation / breakpoint changes.
-    const boot = window.setTimeout(() => commit(false), 0)
-
-    const mq = window.matchMedia('(max-width: 767px)')
-    const onBreakpointOrOrientation = () => {
-      dimsLockedRef.current = false
-      commit(true)
+    commit()
+    let timer: number
+    const onResize = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(commit, 120)
     }
-    mq.addEventListener('change', onBreakpointOrOrientation)
-    window.addEventListener('orientationchange', onBreakpointOrOrientation)
-
+    window.addEventListener('resize', onResize)
     return () => {
-      window.clearTimeout(boot)
-      mq.removeEventListener('change', onBreakpointOrOrientation)
-      window.removeEventListener('orientationchange', onBreakpointOrOrientation)
+      window.clearTimeout(timer)
+      window.removeEventListener('resize', onResize)
     }
   }, [])
 
@@ -653,7 +642,7 @@ export function MenuPage() {
     const active = root.querySelector<HTMLElement>('[data-active="true"]')
     // Instant scroll — smooth scrollIntoView can fight layout and jitter the first spread.
     active?.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' })
-  }, [activeNavId])
+  }, [activeNavId, lang])
 
   // Drag / swipe to scroll the category strip on every device, without breaking taps
   useEffect(() => {
@@ -669,7 +658,8 @@ export function MenuPage() {
     let suppressClick = false
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return
+      // Touch devices already have native horizontal scrolling and momentum.
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
       tracking = true
       dragging = false
       startX = e.clientX
@@ -773,7 +763,7 @@ export function MenuPage() {
       })
     })
     return nodes
-  }, [lang])
+  }, [])
 
   const flipNext = () => bookRef.current?.pageFlip()?.flipNext('top')
   const flipPrev = () => bookRef.current?.pageFlip()?.flipPrev('top')
@@ -839,57 +829,14 @@ export function MenuPage() {
       />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,181,106,0.07),transparent_55%)]" />
 
-      <header className="menu-magazine__header relative z-50 flex shrink-0 flex-col bg-[#14110e]">
-        <div className="menu-magazine__bar">
-          <Link
-            to="/"
-            className="menu-magazine__close inline-flex size-9 items-center justify-center text-white/75 transition hover:text-white"
-            aria-label={t('backHome')}
-          >
-            <X className="size-4" />
-          </Link>
-          <span className="menu-magazine__logo-clip">
-            <BrandLogo
-              tone="light"
-              className="menu-magazine__logo text-[1.65rem] opacity-95 sm:text-[1.95rem]"
-            />
-          </span>
-          <div className="menu-magazine__tools">
-            <LanguageFlagToggle solid={false} bare />
-            <a
-              href={brand.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex size-9 items-center justify-center text-white/80 transition hover:text-white"
-              aria-label={`Instagram ${brand.instagramHandle}`}
-            >
-              <InstagramIcon className="size-5" />
-            </a>
-            <OrderOnlineMenu variant="menu" />
-            <button
-              type="button"
-              onClick={() => setShowQr(true)}
-              className="px-1 text-[11px] font-semibold tracking-[0.18em] text-gold uppercase transition hover:text-white"
-            >
-              QR
-            </button>
-          </div>
-          <Link
-            to="/reserve"
-            className="menu-magazine__book rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold tracking-wide text-ink transition hover:bg-gold sm:px-4 sm:py-2 sm:text-xs"
-          >
-            {t('reserveCta')}
-          </Link>
-        </div>
-        <div id="menu-order-slot" />
-      </header>
+      <MenuHeader onShowQr={() => setShowQr(true)} />
 
       <nav
         aria-label={t('menuQuickNav')}
         className="menu-cat-bar relative z-20 shrink-0 border-y border-white/10"
       >
-        <div ref={navRef} className="menu-cat-nav px-3 py-1.5 sm:px-4 sm:py-2.5 md:py-3">
-          <div className="flex w-max gap-1.5 sm:gap-2 md:gap-2.5">
+        <div ref={navRef} className="menu-cat-nav">
+          <div className="mx-auto flex w-max gap-5 px-5 sm:gap-6">
             {navItems.map((item) => {
               const active = item.id === activeNavId
               return (
@@ -898,11 +845,12 @@ export function MenuPage() {
                   type="button"
                   draggable={false}
                   data-active={active ? 'true' : 'false'}
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => jumpTo(item.pageIndex)}
-                  className={`menu-cat-nav__btn shrink-0 border px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase transition sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.14em] md:px-3.5 md:py-2 ${
+                  className={`menu-cat-nav__btn h-11 shrink-0 border-b-2 pt-0.5 text-[11px] font-medium tracking-[0.12em] uppercase transition ${
                     active
-                      ? 'border-gold bg-gold/15 text-gold'
-                      : 'border-white/15 bg-white/5 text-white/70 hover:border-white/35 hover:text-white'
+                      ? 'border-gold text-gold'
+                      : 'border-transparent text-white/70 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -940,7 +888,7 @@ export function MenuPage() {
         >
           {dims && (
           <HTMLFlipBook
-            key={`${lang}-${bookEpoch}-${dims.mobile ? 'm' : 'd'}`}
+            key={`${lang}-${dims.w}-${dims.h}-${dims.mobile}`}
             width={dims.w}
             height={dims.h}
             size="fixed"
@@ -953,7 +901,7 @@ export function MenuPage() {
             drawShadow
             flippingTime={dims.mobile ? 750 : 950}
             usePortrait={dims.mobile}
-            startPage={0}
+            startPage={page}
             autoSize={false}
             maxShadowOpacity={0.45}
             className="menu-flipbook mx-auto select-none"
