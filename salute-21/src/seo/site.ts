@@ -99,7 +99,7 @@ export function buildRestaurantJsonLd() {
       longitude: 20.9679973,
     },
     hasMap: brand.address.mapsUrl,
-    sameAs: [brand.instagram, brand.orderOnline.glovo, brand.orderOnline.uberEats],
+    sameAs: [brand.instagram, ...brand.orderOnline.map(({ href }) => href)],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',

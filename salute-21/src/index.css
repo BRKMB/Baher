@@ -82,7 +82,9 @@
     }
 
     .menu-order-panel {
-      display: flex;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
     }
 
     .menu-header__tools > *,
@@ -95,6 +97,21 @@
 
     .menu-order-panel > a + a {
       border-left: 1px solid rgb(212 181 106 / 28%);
+    }
+
+    @media (width < 27rem) {
+      .menu-order-panel > a {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.6875rem;
+        line-height: 1.1;
+      }
+
+      .menu-order-panel > a img {
+        width: 1.375rem;
+        height: 1.375rem;
+        border-radius: 0.3125rem;
+      }
     }
 
     .menu-header__tools svg {

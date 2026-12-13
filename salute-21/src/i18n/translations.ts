@@ -15,8 +15,6 @@ export const translations = {
     menuTools: 'More options',
     orderShort: 'Order',
     orderOnline: 'Order online',
-    orderUberEats: 'Uber Eats',
-    orderGlovo: 'Glovo',
     menuCta: 'View menu',
     heroTitle: 'A chic restaurant with Egyptian soul',
     heroSubtitle:
@@ -216,8 +214,6 @@ export const translations = {
     menuTools: 'Więcej opcji',
     orderShort: 'Zamów',
     orderOnline: 'Zamów online',
-    orderUberEats: 'Uber Eats',
-    orderGlovo: 'Glovo',
     menuCta: 'Zobacz menu',
     heroTitle: 'Restauracja o egipskiej duszy',
     heroSubtitle:

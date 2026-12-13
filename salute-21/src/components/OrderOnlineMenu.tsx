@@ -5,21 +5,6 @@ import { useDisclosure } from './useDisclosure'
 
 type Variant = 'header' | 'menu' | 'footer' | 'contact' | 'mobile'
 
-const partners = [
-  {
-    key: 'uberEats' as const,
-    labelKey: 'orderUberEats' as const,
-    href: () => brand.orderOnline.uberEats,
-    logo: '/images/delivery/uber-eats.png',
-  },
-  {
-    key: 'glovo' as const,
-    labelKey: 'orderGlovo' as const,
-    href: () => brand.orderOnline.glovo,
-    logo: '/images/delivery/glovo.jpg',
-  },
-]
-
 export function OrderOnlineMenu({
   variant = 'header',
   onNavigate,
@@ -50,14 +35,14 @@ export function OrderOnlineMenu({
           ? 'menu-order-panel'
           : 'absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-white/15 bg-[#1a1612] py-1 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
 
-  const linkClass = `flex w-full items-center text-left text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-white ${
-    variant === 'menu' ? 'sm:gap-3 sm:px-3.5 sm:py-2.5' : 'gap-3 px-3.5 py-2.5'
+  const linkClass = `flex w-full items-center text-left font-medium text-white/90 transition hover:bg-white/10 hover:text-white ${
+    variant === 'menu' ? 'sm:gap-3 sm:px-3.5 sm:py-2.5 sm:text-sm' : 'gap-3 px-3.5 py-2.5 text-sm'
   }`
 
-  const partnerLinks = partners.map((p) => (
+  const partnerLinks = brand.orderOnline.map(({ name, href, logo }) => (
     <a
-      key={p.key}
-      href={p.href()}
+      key={name}
+      href={href}
       target="_blank"
       rel="noreferrer"
       className={linkClass}
@@ -67,14 +52,14 @@ export function OrderOnlineMenu({
       }}
     >
       <img
-        src={p.logo}
+        src={logo}
         alt=""
         width={28}
         height={28}
         className="size-7 shrink-0 rounded-[7px] object-cover shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
         aria-hidden
       />
-      {t(p.labelKey)}
+      {name}
     </a>
   ))
 

@@ -304,45 +304,27 @@ const CoverRight = forwardRef<HTMLDivElement>(function CoverRight(_props, ref) {
           </div>
 
           {/* Full-width single row so CTAs don't wrap and push the QR off-page */}
-          <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
               to="/reserve"
               className="inline-flex shrink-0 rounded-full bg-ink px-2.5 py-1.5 text-[9px] font-semibold tracking-wide whitespace-nowrap text-white sm:px-4 sm:py-2 sm:text-xs"
             >
               {t('reserveCta')}
             </Link>
-            <a
-              href={brand.orderOnline.glovo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-w-0 shrink items-center gap-1 rounded-full border border-ink/25 px-2 py-1.5 text-[9px] font-semibold tracking-wide whitespace-nowrap text-ink transition hover:border-ink sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
-            >
-              <img
-                src="/images/delivery/glovo.jpg"
-                alt=""
-                width={14}
-                height={14}
-                className="size-3.5 shrink-0 rounded-[3px] object-cover sm:size-4 sm:rounded-[4px]"
-                aria-hidden
-              />
-              Glovo
-            </a>
-            <a
-              href={brand.orderOnline.uberEats}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-w-0 shrink items-center gap-1 rounded-full border border-ink/25 px-2 py-1.5 text-[9px] font-semibold tracking-wide whitespace-nowrap text-ink transition hover:border-ink sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
-            >
-              <img
-                src="/images/delivery/uber-eats.png"
-                alt=""
-                width={14}
-                height={14}
-                className="size-3.5 shrink-0 rounded-[3px] object-cover sm:size-4 sm:rounded-[4px]"
-                aria-hidden
-              />
-              Uber Eats
-            </a>
+            <div className="grid flex-1 grid-cols-4" role="group" aria-label={t('orderOnline')}>
+              {brand.orderOnline.map(({ name, href, logo }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={name}
+                  className="flex min-h-9 items-center justify-center rounded-lg transition hover:bg-ink/10 sm:min-h-11"
+                >
+                  <img src={logo} alt={name} width={32} height={32} className="size-6 rounded-md object-cover sm:size-8" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="border-t border-line/70 pt-2 sm:pt-4">
