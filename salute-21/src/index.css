@@ -2087,6 +2087,20 @@ html.splash-lock body {
   box-shadow: 0 0 18px #e9bd6d66;
 }
 
+/* Short phones have no spare space below the hero copy. Use the gap
+   before the language control instead of covering text or booking links. */
+@media (width < 40rem) and (height < 47rem) {
+  .christmas-toggle {
+    inset: calc(var(--site-banner-offset, 0px) + 1.4rem) 8.25rem auto auto;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .christmas-toggle svg {
+    width: 1.75rem;
+  }
+}
+
 .back-to-top {
   right: max(0.85rem, env(safe-area-inset-right));
   border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
