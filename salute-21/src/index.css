@@ -1959,45 +1959,76 @@ html.splash-lock body {
   }
 }
 
-/* ——— Halloween season (chic accents, opt-in) ——— */
-/* Keep nav controls below the seasonal strip (no button overlap). */
-.salute-halloween {
-  --site-banner-offset: 2.4rem;
+.salute-christmas {
+  --site-banner-offset: 2.5rem;
   padding-top: var(--site-banner-offset);
 }
 
-/* Left FAB — landing only (rendered inside HalloweenSeason on Home) */
-.halloween-toggle {
+.christmas-banner {
   position: fixed;
-  left: max(0.85rem, env(safe-area-inset-left));
-  right: auto;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 70;
-  display: inline-flex;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: var(--site-banner-offset);
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.35rem;
-  height: 3.35rem;
-  border: 1px solid rgba(232, 144, 48, 0.45);
-  border-radius: 999px;
-  background: rgba(26, 16, 8, 0.88);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  gap: 0.8rem;
+  background: linear-gradient(90deg, #0c251e, #1b4837, #0c251e);
+  border-bottom: 1px solid #d4b56a80;
+  color: var(--color-champagne);
+  font-size: clamp(0.625rem, 3vw, 0.75rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
-/* Right FAB — landing back-to-top (never shares the pumpkin corner) */
+.christmas-banner svg {
+  color: #f0cf88;
+}
+
+.christmas-decor {
+  position: absolute;
+  top: var(--site-banner-offset);
+  inset-inline: 0;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.christmas-ornaments {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  width: min(25vw, 6rem);
+  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 28%));
+}
+
+.christmas-decor span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffbec;
+  box-shadow: 0 0 6px #ffe1a5;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-decor span {
+    animation: snowfall linear infinite;
+  }
+
+  @keyframes snowfall {
+    0% { transform: translate(0, -20svh); opacity: 0; }
+    35% { opacity: 0.85; }
+    100% { transform: translate(1.5rem, 28svh); opacity: 0; }
+  }
+}
+
+.christmas-toggle,
 .back-to-top {
   position: fixed;
-  right: max(0.85rem, env(safe-area-inset-right));
-  left: auto;
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 70;
   display: inline-flex;
@@ -2005,14 +2036,31 @@ html.splash-lock body {
   justify-content: center;
   width: 3.35rem;
   height: 3.35rem;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
   border-radius: 999px;
+  cursor: pointer;
+}
+
+.christmas-toggle {
+  left: max(0.85rem, env(safe-area-inset-left));
+  background: #102d25;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 32%);
+}
+
+.christmas-toggle:hover,
+.christmas-toggle[aria-pressed="true"] {
+  background: #641624;
+  box-shadow: 0 0 18px #e9bd6d66;
+}
+
+.back-to-top {
+  right: max(0.85rem, env(safe-area-inset-right));
+  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
   background: color-mix(in srgb, var(--color-ink) 92%, transparent);
   color: #f7f3ea;
   box-shadow:
     0 10px 28px rgba(0, 0, 0, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-  cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition:
@@ -2033,192 +2081,15 @@ html.splash-lock body {
   height: 1.25rem;
 }
 
-.halloween-toggle:hover {
-  border-color: rgba(232, 144, 48, 0.8);
-  background: rgba(42, 22, 8, 0.95);
-}
-
-.halloween-toggle.is-on {
-  border-color: rgba(232, 144, 48, 0.9);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.4),
-    0 0 22px rgba(232, 144, 48, 0.28);
-}
-
-.halloween-toggle__icon {
-  width: 1.85rem;
-  height: auto;
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-}
-
-.halloween-toggle__pulse {
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  border: 1px solid rgba(232, 144, 48, 0.35);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.halloween-toggle.is-on .halloween-toggle__pulse {
-  animation: halloween-pulse 2.4s ease-out infinite;
-}
-
-@keyframes halloween-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-.halloween-banner {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 60;
-  box-sizing: border-box;
-  display: flex;
-  min-height: var(--site-banner-offset, 2.4rem);
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  overflow: hidden;
-  padding: 0.45rem 1rem;
-  background: linear-gradient(90deg, #1a1008 0%, #2a1608 45%, #1a1008 100%);
-  border-bottom: 1px solid rgba(232, 140, 48, 0.35);
-  color: #f3e6d0;
-  text-align: center;
-}
-
-.halloween-banner__glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 50% 120% at 50% 50%, rgba(232, 140, 48, 0.18), transparent 70%);
-  pointer-events: none;
-}
-
-.halloween-banner p {
-  position: relative;
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.halloween-banner__icon {
-  position: relative;
-  color: #e89030;
-  font-size: 0.7rem;
-  opacity: 0.9;
-}
-
-.halloween-fx {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  overflow: hidden;
-}
-
-.halloween-web {
-  position: absolute;
-  width: min(28vw, 160px);
-  height: min(28vw, 160px);
-  color: rgba(212, 181, 106, 0.28);
-}
-
-.halloween-web--tl {
-  top: calc(var(--site-banner-offset, 0px) + 3.4rem);
-  left: 0;
-}
-
-.halloween-web--tr {
-  top: calc(var(--site-banner-offset, 0px) + 3.4rem);
-  right: 0;
-}
-
-.halloween-bat {
-  position: absolute;
-  color: rgba(232, 144, 48, 0.72);
-  width: 2.4rem;
-  height: 1.1rem;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
-}
-
-.halloween-bat--1 {
-  top: 18%;
-  left: 8%;
-}
-
-.halloween-bat--2 {
-  top: 28%;
-  right: 12%;
-  width: 2rem;
-  opacity: 0.7;
-}
-
-.halloween-bat--3 {
-  top: 52%;
-  left: 18%;
-  width: 1.7rem;
-  opacity: 0.55;
-}
-
-.halloween-pumpkins {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.halloween-pumpkin {
-  position: absolute;
-  width: 2.6rem;
-  height: auto;
-  opacity: 0.88;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-}
-
-/* Mid-height on the right — clear of both bottom FABs */
-.halloween-pumpkin--side {
-  right: max(1rem, env(safe-area-inset-right));
-  top: 42%;
-  bottom: auto;
-  left: auto;
-}
-
 @media (min-width: 768px) {
-  .salute-halloween {
-    --site-banner-offset: 2.55rem;
-  }
-
-  .halloween-banner p {
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
-  }
-
-  .halloween-pumpkin {
-    width: 3.25rem;
-  }
-
-  .halloween-bat--1 {
-    width: 3rem;
-    height: 1.3rem;
-  }
-
-  .halloween-toggle,
+  .christmas-toggle,
   .back-to-top {
     width: 3.6rem;
     height: 3.6rem;
     bottom: max(1.35rem, env(safe-area-inset-bottom));
   }
 
-  .halloween-toggle {
+  .christmas-toggle {
     left: max(1.25rem, env(safe-area-inset-left));
     right: auto;
   }
@@ -2228,35 +2099,13 @@ html.splash-lock body {
     left: auto;
   }
 
-  .halloween-toggle__icon {
-    width: 2.05rem;
-  }
-
   .back-to-top__icon {
     width: 1.35rem;
     height: 1.35rem;
   }
 }
 
-@media (max-width: 640px) {
-  .halloween-web {
-    width: 22vw;
-    height: 22vw;
-    opacity: 0.7;
-  }
-
-  .halloween-bat--3 {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .halloween-bat,
-  .halloween-toggle,
-  .halloween-toggle__pulse {
-    animation: none !important;
-  }
-
   .back-to-top {
     transition: none;
   }

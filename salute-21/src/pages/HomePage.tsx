@@ -7,12 +7,12 @@ import { Gallery } from '../components/Gallery'
 import { Contact } from '../components/Contact'
 import { Footer } from '../components/Footer'
 import { Seo } from '../components/Seo'
-import { HalloweenSeason } from '../components/HalloweenDecor'
+import { ChristmasSeason } from '../components/ChristmasSeason'
 import { BackToTop } from '../components/BackToTop'
 
 export function HomePage() {
   return (
-    <HalloweenSeason>
+    <ChristmasSeason>
       <Seo
         page="home"
         breadcrumbs={[
@@ -30,6 +30,6 @@ export function HomePage() {
       </main>
       <Footer />
       <BackToTop />
-    </HalloweenSeason>
+    </ChristmasSeason>
   )
 }

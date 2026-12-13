@@ -9,7 +9,7 @@ export function Hero() {
   const { t, lang } = useI18n()
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden grain">
+    <section className="relative overflow-hidden grain">
       <div className="absolute inset-0">
         <img
           src="/images/hero.jpg"
@@ -24,7 +24,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/50" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24 lg:justify-center">
+      <div className="relative mx-auto flex min-h-[calc(100svh-var(--site-banner-offset,0px))] max-w-7xl flex-col justify-end px-5 pb-24 pt-28 md:px-8 lg:justify-center">
         <motion.div
           key={lang}
           initial={{ opacity: 0, y: 28 }}
