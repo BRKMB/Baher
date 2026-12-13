@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { HashScroll } from './components/HashScroll'
+import { PresenceBeacon } from './components/PresenceBeacon'
 import { ScrollToTop } from './components/ScrollToTop'
 import { SplashScreen } from './components/SplashScreen'
 import { HomePage } from './pages/HomePage'
@@ -16,6 +17,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <HashScroll />
+        <PresenceBeacon />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/menu" element={<MenuPage />} />

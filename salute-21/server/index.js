@@ -196,6 +196,55 @@ app.post('/api/bookings', (req, res) => {
   res.status(201).json(booking)
 })
 
+const LIVE_WINDOW_MS = 45_000
+const liveVisitors = new Map()
+
+function presencePath(raw) {
+  const pathName = String(raw || '/').split('?')[0] || '/'
+  if (pathName.startsWith('/admin') || pathName.startsWith('/api')) return ''
+  if (pathName.startsWith('/reserve/success')) return '/reserve/success'
+  if (pathName === '/' || pathName === '/menu' || pathName === '/reserve') return pathName
+  return '/'
+}
+
+function pruneLive(now = Date.now()) {
+  for (const [id, info] of liveVisitors) {
+    if (!info || now - info.at > LIVE_WINDOW_MS) liveVisitors.delete(id)
+  }
+}
+
+app.post('/api/presence', (req, res) => {
+  const id = String(req.body?.id || '')
+  const pathName = presencePath(req.body?.path)
+  if (!/^[a-zA-Z0-9-]{16,64}$/.test(id)) return res.status(400).json({ error: 'Invalid visitor' })
+  if (!pathName) return res.json({ ok: true, skipped: true })
+  liveVisitors.set(id, { at: Date.now(), path: pathName })
+  pruneLive()
+  res.json({ ok: true })
+})
+
+app.get('/api/presence', (req, res) => {
+  const key = req.get('X-Admin-Key') || String(req.query.key || '')
+  if (key !== String(process.env.ADMIN_KEY || 'baher')) {
+    return res.status(401).json({ error: 'Unauthorized' })
+  }
+  const now = Date.now()
+  pruneLive(now)
+  const pages = {}
+  for (const info of liveVisitors.values()) {
+    const pathName = presencePath(info.path) || '/'
+    pages[pathName] = (pages[pathName] || 0) + 1
+  }
+  res.json({
+    live: liveVisitors.size,
+    windowMs: LIVE_WINDOW_MS,
+    pages: Object.entries(pages)
+      .map(([pathName, count]) => ({ path: pathName, count }))
+      .sort((a, b) => b.count - a.count || a.path.localeCompare(b.path)),
+    updatedAt: new Date(now).toISOString(),
+  })
+})
+
 app.get('/api/bookings', (req, res) => {
   const key = req.get('X-Admin-Key') || String(req.query.key || '')
   if (key !== String(process.env.ADMIN_KEY || 'baher')) {

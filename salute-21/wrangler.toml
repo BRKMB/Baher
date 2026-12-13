@@ -27,6 +27,14 @@ binding = "BOOKINGS"
 id = "11c41b8a408b4e17b33bd0c2620ccbd7"
 preview_id = "520a1fd9af474718a44b4d97b726ddb7"
 
+[[durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "LivePresence"
+
+[[migrations]]
+tag = "v1-live-presence"
+new_sqlite_classes = ["LivePresence"]
+
 # Set with:
 #   npx wrangler secret put INSTAGRAM_ACCESS_TOKEN
 #   npx wrangler secret put INSTAGRAM_USER_ID

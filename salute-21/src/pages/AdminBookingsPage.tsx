@@ -21,6 +21,7 @@ import { Footer } from '../components/Footer'
 import { AdminQrChecker } from '../components/AdminQrChecker'
 import { Seo } from '../components/Seo'
 import { deleteBooking, formatGuestName, listBookings, type Booking } from '../lib/booking'
+import { getLivePresence, type LivePresence } from '../lib/presence'
 
 const KEY_STORAGE = 'salute21-admin-key'
 
@@ -55,6 +56,8 @@ export function AdminBookingsPage() {
   const [tab, setTab] = useState<'upcoming' | 'past' | 'all'>('upcoming')
   const [view, setView] = useState<'bookings' | 'checker'>('bookings')
   const [deletingId, setDeletingId] = useState('')
+  const [presence, setPresence] = useState<LivePresence | null>(null)
+  const [presenceError, setPresenceError] = useState('')
 
   const load = async (adminKey: string) => {
     if (!adminKey.trim()) return
@@ -77,6 +80,36 @@ export function AdminBookingsPage() {
     if (key) void load(key)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!key) {
+      setPresence(null)
+      setPresenceError('')
+      return
+    }
+
+    let cancelled = false
+    const pull = async () => {
+      try {
+        const next = await getLivePresence(key)
+        if (!cancelled) {
+          setPresence(next)
+          setPresenceError('')
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setPresenceError(err instanceof Error ? err.message : 'Could not load live visitors')
+        }
+      }
+    }
+
+    void pull()
+    const timer = window.setInterval(() => void pull(), 4000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+    }
+  }, [key])
 
   const onUnlock = (event: FormEvent) => {
     event.preventDefault()
@@ -245,6 +278,7 @@ export function AdminBookingsPage() {
             </form>
           ) : (
             <div className="mt-10 space-y-8">
+              <LiveVisitors presence={presence} error={presenceError} />
               {view === 'checker' ? (
                 <AdminQrChecker />
               ) : (
@@ -331,6 +365,51 @@ export function AdminBookingsPage() {
       </main>
       <Footer />
     </ChristmasSeason>
+  )
+}
+
+const PAGE_LABELS: Record<string, string> = {
+  '/': 'Home',
+  '/menu': 'Menu',
+  '/reserve': 'Reserve',
+  '/reserve/success': 'Booking confirmed',
+}
+
+function LiveVisitors({
+  presence,
+  error,
+}: {
+  presence: LivePresence | null
+  error: string
+}) {
+  const live = presence?.live ?? 0
+  const pages = presence?.pages ?? []
+
+  return (
+    <section className="admin-live" aria-live="polite">
+      <div className="admin-live__head">
+        <span className="admin-live__pulse" aria-hidden />
+        <p className="admin-live__label">Live website visitors</p>
+      </div>
+      <p className="admin-live__value">{presence ? live : '—'}</p>
+      <p className="admin-live__hint">
+        {error
+          ? error
+          : live === 1
+            ? '1 person is on the site right now'
+            : `${live} people are on the site right now`}
+      </p>
+      {pages.length > 0 ? (
+        <ul className="admin-live__pages">
+          {pages.map((page) => (
+            <li key={page.path}>
+              <span>{PAGE_LABELS[page.path] || page.path}</span>
+              <strong>{page.count}</strong>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
   )
 }
 
